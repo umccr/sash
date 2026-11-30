@@ -3,17 +3,20 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## v1.0dev - [date]
+## [0.6.5] - 2026-11-30
 
-Initial release of umccr/sash, created with the [nf-core](https://nf-co.re/) template.
+### Fixed
 
-### `Added`
+- Clarify hypermutated status and any relevant filtering to curators ([sash#70](https://github.com/umccr/sash/pull/70), [bolt#39](https://github.com/umccr/bolt/pull/39), [gpgr#105](https://github.com/umccr/gpgr/pull/105))
+- Safely close `cyvcf2.Writer` handles rather than depending on GC ([bolt#38](https://github.com/umccr/bolt/pull/38))
+- Do not run 'MNVTAG filtering' if the tag is absent in the provided VCF ([sash#69](https://github.com/umccr/sash/pull/69))
 
-### `Fixed`
+### Dependencies
 
-### `Dependencies`
-
-### `Deprecated`
+| Tool | Old    | New    |
+| ---- | ------ | ------ |
+| bolt | 0.2.18 | 0.2.19 |
+| gpgr | 2.2.12 | 2.2.13 |
 
 ## [0.6.4] - 2026-03-31
 
