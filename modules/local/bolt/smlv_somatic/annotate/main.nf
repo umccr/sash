@@ -2,7 +2,7 @@ process BOLT_SMLV_SOMATIC_ANNOTATE {
     tag "${meta.id}"
     label 'process_low'
 
-    container 'ghcr.io/umccr/bolt:0.2.18-pcgr'
+    container 'ghcr.io/umccr/bolt:0.2.19-pcgr'
 
     input:
     tuple val(meta), path(smlv_vcf)
@@ -12,8 +12,9 @@ process BOLT_SMLV_SOMATIC_ANNOTATE {
     path pcgr_data_dir
 
     output:
-    tuple val(meta), path("output/${meta.tumor_id}.annotations.vcf.gz"), emit: vcf
-    path 'versions.yml'                                                , emit: versions
+    tuple val(meta), path("output/${meta.tumor_id}.annotations.vcf.gz")       , emit: vcf
+    tuple val(meta), path("output/${meta.tumor_id}.annotation_selection.json"), emit: annotation_selection
+    path 'versions.yml'                                                       , emit: versions
 
     when:
     task.ext.when == null || task.ext.when
@@ -45,6 +46,7 @@ process BOLT_SMLV_SOMATIC_ANNOTATE {
     """
     mkdir -p output/
     touch output/${meta.tumor_id}.annotations.vcf.gz
+    touch output/${meta.tumor_id}.annotation_selection.json
     echo -e '${task.process}:\\n  stub: noversions\\n' > versions.yml
     """
 }
